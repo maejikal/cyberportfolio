@@ -2,7 +2,7 @@
 title: "The Kraken Awakens In Rift"
 pubDate: 2026-05-21
 lastUpdated: 2026-05-22
-description: "huh"
+description: "My writeup for The Kraken Awakens In Rift, a cryptography challenge from CDDC BrainHack 2026."
 ctfName: "CDDC Brainhack 2026"
 draft: false
 tags: ["cryptography", "side-channel attack", "medium", "brainhack", "cddc"]

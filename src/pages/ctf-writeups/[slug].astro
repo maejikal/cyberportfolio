@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import PageMeta from '../../components/PageMeta.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Sidebar from '../../components/Sidebar.astro';
@@ -13,7 +14,7 @@ import ThemeProvider from "../../components/ThemeProvider.astro";
 import { siteConfig } from "../../config";
 
 export async function getStaticPaths() {
-  const writeups = await getCollection('writeups');
+  const writeups = await getCollection('writeups', ({ data }) => import.meta.env.DEV || !data.draft);
   return writeups.map(writeup => ({
     params: { slug: writeup.id.replace(/\/index$/, '').replace(/\.md$/, '') },
     props: { writeup },
@@ -21,6 +22,8 @@ export async function getStaticPaths() {
 }
 
 const { writeup } = Astro.props;
+const { title: challenge, ctfName } = writeup.data;
+const title = ctfName && ctfName !== ':)' ? `${challenge} – ${ctfName} Writeup` : challenge;
 const { Content } = await render(writeup);
 ---
 
@@ -41,13 +44,13 @@ const { Content } = await render(writeup);
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
       rel="stylesheet"
     />
-    <title>{writeup.data.title}</title>
+    <PageMeta title={title} description={writeup.data.description} pubDate={writeup.data.pubDate} />
   </head>
   <body class="flex flex-col min-h-screen">
     <Header />
     <main class="flex-1 w-full px-4 py-10 pt-40">
       <div class="max-w-7xl mx-auto">
-        <a href="/cyberportfolio/ctf-writeups" class="inline-flex items-center mb-6 text-[var(--accent-color)] hover:text-[var(--accent-dark)]">
+        <a href="/cyberportfolio/ctf-writeups/" class="inline-flex items-center mb-6 text-[var(--accent-color)] hover:text-[var(--accent-dark)]">
           <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
           </svg>
@@ -101,7 +104,7 @@ const { Content } = await render(writeup);
                   <div id="mobileTags" class="hidden mt-3 flex flex-wrap gap-2">
                     {writeup.data.tags.map(tag => (
                       <a 
-                        href={`/cyberportfolio/search?q=${encodeURIComponent(tag)}`}
+                        href={`/cyberportfolio/search/?q=${encodeURIComponent(tag)}`}
                         class="tag-link px-3 py-1.5 text-sm rounded-full transition-all hover:shadow-md"
                         style="background-color: var(--accent-light); color: var(--text-primary);"
                       >

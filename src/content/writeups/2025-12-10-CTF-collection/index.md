@@ -22,7 +22,7 @@ This directory contains my CTF (Capture The Flag) writeups, organized by competi
 
 **By CTF Name:**
 - Use the global search bar and type the CTF name (e.g., "niteCTF")
-- Or browse the [CTF Writeups page](/cyberportfolio/ctf-writeups) and use the search filter
+- Or browse the [CTF Writeups page](/cyberportfolio/ctf-writeups/) and use the search filter
 
 **By Challenge Category:**
 - Search for category keywords: `web`, `crypto`, `pwn`, `rev`, `forensics`, `osint`, `misc`, `general`
@@ -51,7 +51,7 @@ Most writeups follow this format:
 ## List of All CTFs I Participated In
 
 ### 2025
-- [niteCTF 2025](/cyberportfolio/ctf-writeups/2025-12-12-niteCTF/) - December 2025
+- [niteCTF 2025: Cornfield Chase](/cyberportfolio/ctf-writeups/2025-12-13-cornfield/) - December 2025
   - Challenges solved: TBD
   - Category focus: Web, Crypto
 

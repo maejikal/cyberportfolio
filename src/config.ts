@@ -4,14 +4,14 @@ export type ThemeName = "cyberpunk" | "dark" | "ocean" | "forest" | "minimal";
 export const siteConfig = {
   name: "maejikal",
   title: "cybersecurity enthusiast, certified nerd. welcome to my cozy corner.",
-  description: "i write about things that interest me",
+  description: "Explore maejikal’s cybersecurity portfolio: CTF writeups, Hack The Box and TryHackMe study notes, and NTU computer science module reviews.",
   theme: "dark" as ThemeName,
   get accentColor() {
     return themes[this.theme].colors.accent;
   },
   social: {
     // email: "your-email@example.com",
-    linkedin: "linkedin.com/in/meyling-taing-bab5ab139",
+    linkedin: "https://www.linkedin.com/in/meyling-taing-bab5ab139",
     // twitter: "https://x.com/rfitzio",
     github: "https://github.com/maejikal",
   },

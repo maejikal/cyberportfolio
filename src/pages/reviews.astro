@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import PageMeta from '../components/PageMeta.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -24,7 +25,10 @@ const allReviews = (await getCollection('reviews'))
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
       rel="stylesheet"
     />
-    <title>Reviews & Notes</title>
+    <PageMeta
+      title="NTU Module Reviews & Notes"
+      description="My reviews and study notes for computer science modules at Nanyang Technological University, including SC2001 Algorithm Design and Analysis."
+    />
   </head>
   <body class="flex flex-col min-h-screen">
     <Header />
