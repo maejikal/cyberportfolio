@@ -5,23 +5,11 @@ import { siteConfig } from "../config";
 const getSlug = (id: string) => id.replace(/\/index$/, '').replace(/\.md$/, '');
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
 
-// Get all writeups to match with experience entries
-const writeups = hasExperience ? (await getCollection('writeups')).filter(w => !w.data.draft) : [];
-
-// Create a map of experience titles to writeup URLs
-const experienceLinks = new Map();
-if (hasExperience) {
-  siteConfig.experience.forEach(exp => {
-    const matchingWriteup = writeups.find(w => 
-      w.data.title.toLowerCase() === exp.title.toLowerCase() 
-      // ||
-      // w.data.ctfName?.toLowerCase() === exp.title.toLowerCase()
-    );
-    if (matchingWriteup) {
-      experienceLinks.set(exp.title, `/cyberportfolio/ctf-writeups/${getSlug(matchingWriteup.id)}/`);
-    }
-  });
-}
+const writeups = (await getCollection('writeups', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const directory = '/cyberportfolio/ctf-writeups/';
+const writeupUrl = (id: string) => directory + getSlug(id) + '/';
+const recent = writeups.filter(w => w.data.title !== 'CTF Collection').slice(0, 3);
 ---
 
 {
@@ -42,7 +30,8 @@ if (hasExperience) {
           <div class="lg:col-span-8">
             <div class="relative">
               {siteConfig.experience.map((exp, index) => {
-                const writeupUrl = experienceLinks.get(exp.title) || '/cyberportfolio/ctf-writeups';
+                const match = writeups.find(w => w.data.title === exp.title)
+                  ?? writeups.find(w => w.data.ctfName === exp.title);
                 return (
                   <div class="relative mb-12 last:mb-0">
                     {/* Timeline dot at top of card */}
@@ -58,14 +47,15 @@ if (hasExperience) {
 
                     {/* Experience card */}
                     <div
-                      class="ctf-card block rounded-lg shadow-sm border p-4 sm:p-5 md:p-6 hover:shadow-md transition-all duration-300 cursor-pointer"
+                      class="relative block rounded-lg shadow-sm border p-4 sm:p-5 md:p-6 hover:shadow-md transition-all duration-300 cursor-pointer"
                       style="background-color: var(--bg-secondary); border-color: var(--border-primary)"
-                      data-href={writeupUrl}
                     >
                       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                         <div>
                           <h3 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-                            {exp.title}
+                            <a class="after:absolute after:inset-0 hover:underline" href={match ? writeupUrl(match.id) : directory}>
+                              {exp.title}{match && match.data.title !== exp.title && ` · ${match.data.title}`}
+                            </a>
                           </h3>
                           <p
                             class="text-base sm:text-lg"
@@ -90,7 +80,7 @@ if (hasExperience) {
                                   href={bullet} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  class="bullet-link text-sm sm:text-base text-[var(--accent-color)] hover:underline"
+                                  class="relative z-10 text-sm sm:text-base text-[var(--accent-color)] hover:underline"
                                 >
                                   {bullet}
                                 </a>
@@ -108,22 +98,24 @@ if (hasExperience) {
                 );
               })}
             </div>
+            {recent.length > 0 && (
+              <nav class="mt-8" aria-label="Latest CTF writeups">
+                <h3 class="text-lg font-semibold text-[var(--text-primary)]">Latest writeups</h3>
+                <ul class="my-3 space-y-2">
+                  {recent.map(({ id, data }) => (
+                    <li>
+                      <a class="text-[var(--accent-color)] hover:underline" href={writeupUrl(id)}>
+                        {data.title}{data.ctfName && ` · ${data.ctfName}`}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="text-[var(--accent-color)] hover:underline" href={directory}>All CTF writeups →</a>
+              </nav>
+            )}
           </div>
         </div>
       </div>
     </section>
   )
 }
-
-<script>
-  document.querySelectorAll('.ctf-card').forEach(card => {
-    card.addEventListener('click', (e) => {
-      // Don't navigate if clicking a bullet link
-      if (e.target.closest('.bullet-link')) {
-        return;
-      }
-      const href = card.dataset.href;
-      window.location.href = href;
-    });
-  });
-</script>

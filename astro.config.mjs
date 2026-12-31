@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, copyFi
 import remarkCallouts from './src/lib/remarkCallouts.js';
 
 import sitemap from '@astrojs/sitemap';
+import { base, isIndexable } from './src/lib/indexing.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -131,8 +132,8 @@ function serveAttachmentsDev() {
 }
 
 export default defineConfig({
-  site: "https://maejikal.github.io/cyberportfolio",
-  base: '/cyberportfolio/',
+  site: "https://maejikal.github.io",
+  base,
 
   markdown: {
     remarkPlugins: [remarkCallouts, remarkMath],
@@ -143,5 +144,5 @@ export default defineConfig({
     plugins: [tailwindcss(), serveAttachmentsDev()],
   },
 
-  integrations: [sitemap(), copyAttachments()]
+  integrations: [sitemap({ filter: isIndexable }), copyAttachments()]
 })

@@ -2,7 +2,7 @@
 title: "Cornfield Chase"
 pubDate: 2025-12-13
 lastUpdated: 2025-12-17
-description: "geoguessr"
+description: "How I used power pole markings to locate a photo in Taiwan for the niteCTF 2025 Cornfield Chase challenge."
 ctfName: "niteCTF 2025"
 draft: false
 tags: ["niteCTF","osint", "taiwan", "power pole", "easy"  ]

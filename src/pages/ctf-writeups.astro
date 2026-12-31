@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import PageMeta from '../components/PageMeta.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WriteupSearch from '../components/WriteupSearch.astro';
@@ -30,7 +31,10 @@ const writeups = pinnedWriteup ? [pinnedWriteup, ...otherWriteups] : allWriteups
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
       rel="stylesheet"
     />
-    <title>CTF Writeups</title>
+    <PageMeta
+      title="CTF Writeups"
+      description="Browse my Capture the Flag writeups from picoCTF, niteCTF, BrainHack and other competitions by challenge, event or topic."
+    />
   </head>
   <body class="flex flex-col min-h-screen">
     <Header />

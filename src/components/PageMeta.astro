@@ -1,0 +1,35 @@
+---
+import { siteConfig } from '../config';
+import { isIndexable } from '../lib/indexing.js';
+
+interface Props {
+  title: string;
+  description?: string;
+  pubDate?: Date;
+}
+
+const { title, description, pubDate } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const article = pubDate && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonical,
+  datePublished: pubDate.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: siteConfig.name,
+    url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  },
+};
+---
+
+<title>{title} | {siteConfig.name}</title>
+{description && <meta name="description" content={description} />}
+{isIndexable(canonical) ? (
+  <link rel="canonical" href={canonical} />
+) : (
+  <meta name="robots" content="noindex" />
+)}
+{article && <script type="application/ld+json" is:inline set:html={JSON.stringify(article).replace(/</g, '\\u003c')} />}

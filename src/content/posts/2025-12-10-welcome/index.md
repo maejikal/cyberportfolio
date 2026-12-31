@@ -29,8 +29,8 @@ Study materials, lecture notes, and resources for modules I've taken and will ta
 
 ### Main Pages
 - **[Home](/cyberportfolio/)** - Landing page with recent CTFs and quick links
-- **[Blog](/cyberportfolio/blog)** - All blog posts and articles
-- **[CTF Writeups](/cyberportfolio/ctf-writeups)** - Complete collection of CTF solutions
+- **[Blog](/cyberportfolio/blog/)** - All blog posts and articles
+- **[CTF Writeups](/cyberportfolio/ctf-writeups/)** - Complete collection of CTF solutions
 - **Projects** - My projects and work
 
 ### Search Functionality
@@ -75,7 +75,7 @@ Find me on:
 
 New here? I recommend:
 1. Check out the [CTF Collection Guide](/cyberportfolio/ctf-writeups/2025-12-10-ctf-collection/) to understand how writeups are organized
-2. Browse [recent blog posts](/cyberportfolio/blog) for insights and tutorials
+2. Browse [recent blog posts](/cyberportfolio/blog/) for insights and tutorials
 3. Explore the [homepage](/cyberportfolio/) to see what I've been working on recently
 4. Use the search to find specific topics you're interested in
 

@@ -77,14 +77,14 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
       <div class="hidden md:block flex flex-col md:items-end gap-4">
         <nav class="flex gap-x-8">
           <a href="/cyberportfolio/#about" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">About</a>
-          <a href="/cyberportfolio/blog" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Blog</a>
+          <a href="/cyberportfolio/blog/" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Blog</a>
           {hasExperience && (
-            <a href="/cyberportfolio/ctf-writeups" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">CTFs</a>
+            <a href="/cyberportfolio/ctf-writeups/" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">CTFs</a>
           )}
           {hasProjects && (
             <a href="/cyberportfolio/#projects" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Projects</a>
           )}
-          <a href="/cyberportfolio/reviews" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Reviews</a>
+          <a href="/cyberportfolio/reviews/" class="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Reviews</a>
         </nav>
         <p class="text-sm text-[var(--text-secondary)]">
           © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
