@@ -6,6 +6,9 @@ description: "Recovering clearance from raw printer spool output using a rotated
 ctfName: "Singapore Cyber Conquest 2026"
 draft: false
 tags: ["forensics", "esc-p", "printer-spool", "steganography", "xor", "cardan-grille", "scc"]
+downloads:
+  - name: "Download challenge files (ZIP)"
+    url: "NOTICE09.ZIP"
 ---
 
 # Problem
