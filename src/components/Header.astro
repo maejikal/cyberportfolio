@@ -29,21 +29,59 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
       <li><a href="/cyberportfolio/reviews/" class="font-medium text-[var(--text-primary)] hover:text-[var(--accent-color)] transition-colors">Reviews</a></li>
     </ul>
   </nav>
-  <section class="max-w-4xl mx-auto px-4 py-1 md:py-3">
-    <GlobalSearch />
+  <section class="max-w-4xl mx-auto px-4 py-1 md:py-3 flex items-start gap-2">
+    <div class="flex-1 min-w-0">
+      <GlobalSearch />
+    </div>
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Light mode"
+      aria-pressed="false"
+      class="size-10.5 grid place-items-center rounded-lg border border-[var(--border-primary)] text-[var(--accent-color)] hover:bg-[var(--accent-light)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </g>
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+      </svg>
+    </button>
   </section>
 </header>
 
 <script>
   const header = document.getElementById("header");
   const globalSearch = document.getElementById("globalSearch");
+  const toggle = document.getElementById("theme-toggle")!;
+  const root = document.documentElement;
+
+  function syncToggle() {
+    const light = root.dataset.theme === "light";
+    toggle.setAttribute("aria-pressed", String(light));
+    toggle.title = light ? "Switch to dark mode" : "Switch to light mode";
+  }
+
+  syncToggle();
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    syncToggle();
+    try {
+      localStorage.setItem("cyberportfolio:theme", next);
+    } catch {
+      // Keep the in-page selection when storage is unavailable.
+    }
+  });
+
   let lastScrollY = 0;
 
   // Scroll behavior
   window.addEventListener("scroll", () => {
     const currentScrollY = window.scrollY;
     if (currentScrollY > lastScrollY && currentScrollY > 100) {
-      if (document.activeElement !== globalSearch) {
+      if (!header.matches(":focus-within")) {
         header.style.transform = "translateY(-100%)";
       }
     } else {
@@ -57,7 +95,8 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
     globalSearch.addEventListener("focus", () => {
       header.style.transform = "translateY(0)";
     });
-    globalSearch.addEventListener("blur", () => {
+    globalSearch.addEventListener("blur", (event) => {
+      if (event.relatedTarget instanceof Node && header.contains(event.relatedTarget)) return;
       if (window.scrollY > 100) {
         header.style.transform = "translateY(-100%)";
       }
@@ -87,6 +126,9 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
 </script>
 
 <style>
+  .moon, :global([data-theme="light"]) .sun { display: none; }
+  :global([data-theme="light"]) .moon { display: inline; }
+  #header:has(:focus-visible) { transform: translateY(0) !important; }
   html { scroll-behavior: smooth; }
   #header { transform: translateY(0); }
 </style>

@@ -15,7 +15,7 @@ import { siteConfig } from "../config";
   </div>
   <svg
     aria-hidden="true"
-    class="absolute inset-0 -z-10 size-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
+    class="absolute inset-0 -z-10 size-full hero-pattern stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
   >
     <defs>
       <pattern
@@ -119,6 +119,7 @@ import { siteConfig } from "../config";
       </pattern>
     </defs>
     <rect
+      class="hero-symbols"
       fill="url(#programming-symbols)"
       width="100%"
       height="100%"
@@ -141,7 +142,7 @@ import { siteConfig } from "../config";
         class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight animate-fade-in animation-delay-200"
         style="color: var(--text-primary);"
       >
-        I'm <span style={{ color: siteConfig.accentColor }}
+        I'm <span style="color: var(--accent-color)"
           >{siteConfig.name}</span
         >
       </h1>
@@ -279,6 +280,15 @@ import { siteConfig } from "../config";
 </div>
 
 <style>
+  :global([data-theme="light"]) .hero-pattern {
+    stroke: #7394bf;
+    mask-image: radial-gradient(125% 125% at top right, white, rgb(255 255 255 / 15%));
+  }
+
+  :global([data-theme="light"]) .hero-symbols {
+    opacity: 0.34;
+  }
+
   @keyframes fadeIn {
     from {
       opacity: 0;

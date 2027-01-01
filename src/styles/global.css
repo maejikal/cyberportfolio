@@ -11,7 +11,11 @@ body {
   font-family: 'IBM Plex Mono', monospace;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root[data-theme="light"] .code-copy-btn {
+  background-color: var(--bg-code);
+  color: var(--text-code);
 }
 
 .prose {
@@ -391,7 +395,7 @@ body {
 }
 
 .prose .callout-info .callout-icon {
-  color: #3b82f6;
+  color: light-dark(#1953b8, #3b82f6);
 }
 
 /* Tip Callout */
@@ -401,7 +405,7 @@ body {
 }
 
 .prose .callout-tip .callout-icon {
-  color: #10b981;
+  color: light-dark(#00685c, #10b981);
 }
 
 /* Warning Callout */
@@ -411,7 +415,7 @@ body {
 }
 
 .prose .callout-warning .callout-icon {
-  color: #f59e0b;
+  color: light-dark(#884905, #f59e0b);
 }
 
 /* Danger/Error Callout */
@@ -423,7 +427,7 @@ body {
 
 .prose .callout-danger .callout-icon,
 .prose .callout-error .callout-icon {
-  color: #ef4444;
+  color: light-dark(#ad2633, #ef4444);
 }
 
 /* Success Callout */
@@ -433,7 +437,7 @@ body {
 }
 
 .prose .callout-success .callout-icon {
-  color: #22c55e;
+  color: light-dark(#14682e, #22c55e);
 }
 
 /* Code inside callouts */
@@ -524,7 +528,7 @@ body {
 .prose .callout-blue .callout-title {
   background-color: rgba(59, 130, 246, 0.08);
   border-bottom-color: rgba(59, 130, 246, 0.15);
-  color: #3b82f6;
+  color: light-dark(#1953b8, #3b82f6);
 }
 
 .prose .callout-blue .callout-content {
@@ -538,7 +542,7 @@ body {
 .prose .callout-green .callout-title {
   background-color: rgba(34, 197, 94, 0.08);
   border-bottom-color: rgba(34, 197, 94, 0.15);
-  color: #22c55e;
+  color: light-dark(#14682e, #22c55e);
 }
 
 .prose .callout-green .callout-content {
@@ -552,7 +556,7 @@ body {
 .prose .callout-yellow .callout-title {
   background-color: rgba(245, 158, 11, 0.08);
   border-bottom-color: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  color: light-dark(#884905, #f59e0b);
 }
 
 .prose .callout-yellow .callout-content {
@@ -566,7 +570,7 @@ body {
 .prose .callout-red .callout-title {
   background-color: rgba(239, 68, 68, 0.08);
   border-bottom-color: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+  color: light-dark(#ad2633, #ef4444);
 }
 
 .prose .callout-red .callout-content {
@@ -580,7 +584,7 @@ body {
 .prose .callout-purple .callout-title {
   background-color: rgba(168, 85, 247, 0.08);
   border-bottom-color: rgba(168, 85, 247, 0.15);
-  color: #a855f7;
+  color: light-dark(#7334a8, #a855f7);
 }
 
 .prose .callout-purple .callout-content {
@@ -594,7 +598,7 @@ body {
 .prose .callout-cyan .callout-title {
   background-color: rgba(6, 182, 212, 0.08);
   border-bottom-color: rgba(6, 182, 212, 0.15);
-  color: #06b6d4;
+  color: light-dark(#006278, #06b6d4);
 }
 
 .prose .callout-cyan .callout-content {
@@ -608,7 +612,7 @@ body {
 .prose .callout-gray .callout-title {
   background-color: rgba(107, 114, 128, 0.08);
   border-bottom-color: rgba(107, 114, 128, 0.15);
-  color: #6b7280;
+  color: light-dark(#465875, #6b7280);
 }
 
 .prose .callout-gray .callout-content {

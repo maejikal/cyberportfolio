@@ -30,6 +30,30 @@ export interface Theme {
   colors: ThemeColors;
 }
 
+// Daylight counterpart to the configured portfolio theme.
+export const lightColors: ThemeColors = {
+  accent: "#1953b8",
+  accentLight: "rgba(25, 83, 184, 0.08)",
+  accentDark: "#a32e48",
+  accentLink: "#00685c",
+  accentNumber: "#884905",
+  background: {
+    primary: "#f7faff",
+    secondary: "#ffffff",
+    code: "#132038",
+    codeBorder: "#acbdd6",
+  },
+  text: {
+    primary: "#14233d",
+    secondary: "#465875",
+    code: "#e4edff",
+  },
+  borders: {
+    primary: "#879fbe",
+    code: "#7892ba",
+  },
+};
+
 export const themes: Record<ThemeName, Theme> = {
   cyberpunk: {
     name: "cyberpunk",
